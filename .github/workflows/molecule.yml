@@ -27,7 +27,10 @@ jobs:
           - archlinux:latest
           - alpine:latest
         act_version:
-          - latest
+          - v0.2.99
+        include:
+          - image: ubuntu:26.04
+            act_version: latest
 
     steps:
       - name: Checkout repository
