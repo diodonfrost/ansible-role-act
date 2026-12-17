@@ -42,6 +42,7 @@
   ansible.builtin.unarchive:
     src: "/tmp/act_Linux_{{ _base_arch[ansible_facts['architecture']] | default('x86_64') }}.tar.gz"
     dest: "{{ act_path }}"
+    owner: root
     remote_src: true
     include:
       - act
