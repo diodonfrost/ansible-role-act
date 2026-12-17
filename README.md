@@ -7,7 +7,7 @@ This role provide a compliance for install act on your target host.
 
 ## Requirements
 
-This role was developed using Ansible 2.8 Backwards compatibility is not guaranteed.
+This role requires ansible-core 2.19 or later.
 Use `ansible-galaxy install diodonfrost.act` to install the role on your system.
 
 ## Role Variables
@@ -56,7 +56,7 @@ This role can also install a specific version of act.
 - hosts: localhost
   become: true
   roles:
-    - role: ansible-role-act
+    - role: diodonfrost.act
       vars:
         act_version: v0.2.70
 ```
