@@ -21,7 +21,7 @@
 
 # This task avoids downloading act every time
 - name: Linux/Unix | Check if act is present with the right version
-  ansible.builtin.command: "{{ act_path }}act --version"
+  ansible.builtin.command: "{{ act_path }}/act --version"
   register: act_installed_version
   ignore_errors: true
   changed_when: false
