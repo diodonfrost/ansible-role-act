@@ -4,11 +4,11 @@
 - name: Windows | Get the latest published full release for the repository
   ansible.windows.win_uri:
     url: https://api.github.com/repos/nektos/act/releases/latest
-    return_content: yes
+    return_content: true
     headers:
       user-agent: Mozilla/5.0
   register: act_index
-  check_mode: no
+  check_mode: false
   when: act_version == "latest"
 
 - name: Windows | Filter the latest act version
@@ -36,12 +36,12 @@
 
 - name: Windows | Get act checksums file
   ansible.windows.win_uri:
-    url: "https://github.com/nektos/act/releases/download/{{ act_version_to_install }}/checksums.txt"
-    return_content: yes
+    url: "{{ _act_release_url }}/checksums.txt"
+    return_content: true
     headers:
       user-agent: Mozilla/5.0
   register: act_checksums
-  check_mode: no
+  check_mode: false
   when:
     - act_verify_checksum | bool
     - act_version_to_install | regex_replace('^v', '') not in (act_installed_version.stdout | default('empty'))
@@ -58,9 +58,9 @@
 
 - name: Windows | Download act
   ansible.windows.win_get_url:
-    url: "https://github.com/nektos/act/releases/download/{{ act_version_to_install }}/act_Windows_{{ _base_arch[ansible_facts['architecture']] | default('x86_64') }}.zip"
+    url: "{{ _act_release_url }}/act_Windows_{{ _base_arch[ansible_facts['architecture']] | default('x86_64') }}.zip"
     dest: "%TEMP%\\act.zip"
-    force: yes
+    force: true
     checksum: "{{ act_archive_sha256 if act_verify_checksum | bool else omit }}"
     checksum_algorithm: sha256
   check_mode: false

@@ -4,9 +4,9 @@
 - name: Linux/Unix | Get the latest published full release for the repository
   ansible.builtin.uri:
     url: https://api.github.com/repos/nektos/act/releases/latest
-    return_content: yes
+    return_content: true
   register: act_index
-  check_mode: no
+  check_mode: false
   when: act_version == "latest"
 
 - name: Linux/Unix | Filter the latest act version
@@ -29,10 +29,10 @@
 
 - name: Linux/Unix | Download act archive
   ansible.builtin.get_url:
-    url: "https://github.com/nektos/act/releases/download/{{ act_version_to_install }}/act_Linux_{{ _base_arch[ansible_facts['architecture']] | default('x86_64') }}.tar.gz"
+    url: "{{ _act_release_url }}/act_Linux_{{ _base_arch[ansible_facts['architecture']] | default('x86_64') }}.tar.gz"
     dest: "/tmp/act_Linux_{{ _base_arch[ansible_facts['architecture']] | default('x86_64') }}.tar.gz"
     mode: "0644"
-    checksum: "{{ ('sha256:https://github.com/nektos/act/releases/download/' ~ act_version_to_install ~ '/checksums.txt') if act_verify_checksum | bool else omit }}"
+    checksum: "{{ ('sha256:' ~ _act_release_url ~ '/checksums.txt') if act_verify_checksum | bool else omit }}"
   check_mode: false
   when: >-
     act_version_to_install | regex_replace('^v', '')
@@ -42,7 +42,7 @@
   ansible.builtin.unarchive:
     src: "/tmp/act_Linux_{{ _base_arch[ansible_facts['architecture']] | default('x86_64') }}.tar.gz"
     dest: "{{ act_path }}"
-    remote_src: yes
+    remote_src: true
     include:
       - act
   when: >-

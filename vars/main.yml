@@ -9,3 +9,5 @@ _base_arch:
   armv7l: 'armv7'
   armv6l: 'armv6'
   64-bit: 'amd64'
+
+_act_release_url: "https://github.com/nektos/act/releases/download/{{ act_version_to_install }}"
